@@ -1,0 +1,327 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8530c123-b2ff-4e42-bea9-7ae52a1428a8",
+              "name": "=hour",
+              "value": "={{ new Date().getHours() }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        384,
+        0
+      ],
+      "id": "c8d181f9-21b7-4264-836e-6e7b6b3611c4",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6df307bc-b817-4353-83bd-ee9ddbe65290",
+              "leftValue": "={{ $json.hour }}",
+              "rightValue": 18,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        544,
+        0
+      ],
+      "id": "e50ca469-8b9c-4778-841c-1d9621b9f11a",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6fd8305e-a9e3-4057-8077-a3069ae78f1f",
+              "name": "message",
+              "value": "=Добрий вечір! Час відпочивати 🌙 \nТемпература за вікном: {{ $('HTTP Request').item.json.current_weather.temperature }} °C",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        -64
+      ],
+      "id": "2faa3504-b364-4fc8-bdca-2beeaf035161",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eb1981e8-ffb3-43cd-ada9-596be31dbcc5",
+              "name": "message",
+              "value": "=Добрий день! Гарної роботи ☀️ \nТемпература за вікном:{{ $('HTTP Request').item.json.current_weather.temperature }} °C",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        80
+      ],
+      "id": "c8f8fd84-bb5c-4eeb-b437-b71c967ef919",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "chatId": "942220390",
+        "text": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        16
+      ],
+      "id": "417745d4-f536-45c5-af15-c8ccc5f6591e",
+      "name": "Send a text message",
+      "webhookId": "c950b427-37ac-4662-aed6-8235a6fba313",
+      "credentials": {
+        "telegramApi": {
+          "id": "EyPMGRPrf5S6dLio",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "92afa20f-8d86-4def-9107-9ee7211a7743",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=49.84&longitude=24.03&current_weather=true",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        192,
+        0
+      ],
+      "id": "6f1ec896-92cb-419d-bbba-a2ef2be05c0d",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1LAy5BSzdY13dFkI8b5v5Ril_nGosua1Eh1_eQI9bEtA",
+          "mode": "list",
+          "cachedResultName": "n8n Weather",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LAy5BSzdY13dFkI8b5v5Ril_nGosua1Eh1_eQI9bEtA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Лист1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LAy5BSzdY13dFkI8b5v5Ril_nGosua1Eh1_eQI9bEtA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ new Date().toLocaleString() }}",
+            "Temp": "={{ $('HTTP Request').item.json.current_weather.temperature }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp",
+              "displayName": "Temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1168,
+        16
+      ],
+      "id": "1ea72da1-974a-4240-82b6-230ba935e6ac",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ygOUYPYthUhHDWOG",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "14181c21-dfc6-4e5f-b601-5f3547e7a761",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "478478b31be2ed8746171721d41c056d9f502e16f86a2d99c103e5cdc94f0b47"
+  },
+  "id": "MfNq5VM9p2Ti3bjH",
+  "tags": []
+}
